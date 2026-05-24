@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIIC — Diagnostic & Growth Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e1d2f;
+  --ink-soft:#1d3047;
+  --paper:#f6f1e7;
+  --paper-2:#efe8da;
+  --card:#fbf8f1;
+  --accent:#b5562a;
+  --accent-soft:#cf7a4a;
+  --teal:#356a6a;
+  --slate:#5d6b7a;
+  --line:#d9cfbc;
+  --line-soft:#e6ddcd;
+  --muted:#6a6253;
+  --good:#3f6f4a;
+  --gold:#9a7b32;
+  --cream:#f4ecda;
+  --cream-edge:#ece1cc;
+  --shadow:0 1px 0 rgba(14,29,47,.04), 0 12px 32px -18px rgba(14,29,47,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Newsreader',Georgia,serif;
+  font-size:18px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  font-optical-sizing:auto;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(14,29,47,.025) 1px, transparent 1px);
+  background-size:4px 4px;opacity:.6;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ---- top bar / nav ---- */
+header.top{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,236,218,.96);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.brand .mark{
+  width:30px;height:30px;border:1.5px solid var(--accent);border-radius:50%;
+  display:grid;place-items:center;font-family:'Fraunces';font-weight:700;font-size:13px;color:var(--accent);
+}
+.brand .t{font-family:'Fraunces';font-weight:600;font-size:16px;letter-spacing:.01em}
+.brand .t small{display:block;font-family:'JetBrains Mono';font-weight:400;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:1px}
+nav.tabs{display:flex;gap:2px;flex-wrap:wrap}
+nav.tabs button{
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;
+  background:none;border:none;color:var(--muted);cursor:pointer;
+  padding:8px 12px;border-radius:6px;transition:.18s;text-transform:uppercase;
+}
+nav.tabs button:hover{color:var(--ink);background:rgba(181,86,42,.08)}
+nav.tabs button.active{color:#fff;background:var(--accent)}
+
+/* ---- views ---- */
+.view{display:none;position:relative;z-index:1}
+.view.active{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---- hero ---- */
+.hero{background:linear-gradient(160deg,#f7f0e1 0%, var(--cream) 55%, var(--cream-edge) 100%);color:var(--ink);padding:74px 0 64px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:440px;height:440px;border-radius:50%;
+  background:radial-gradient(circle at center, rgba(181,86,42,.16), transparent 66%)}
+.hero::before{content:"";position:absolute;left:-90px;bottom:-140px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle at center, rgba(154,123,50,.14), transparent 66%)}
+.hero .wrap{position:relative;z-index:1}
+.hero .kicker{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+.hero h1{font-size:clamp(36px,6vw,62px);font-weight:600;line-height:1.04;max-width:17ch;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:500}
+.hero .lede{font-size:21px;max-width:62ch;margin-top:24px;color:var(--ink-soft);line-height:1.5}
+.hero .meta{display:flex;gap:34px;flex-wrap:wrap;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.hero .meta div{min-width:120px}
+.hero .meta .n{font-family:'Fraunces';font-size:30px;font-weight:600;color:var(--ink);line-height:1}
+.hero .meta .l{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.hero .meta .src{display:block;font-family:'JetBrains Mono';font-size:9px;color:var(--gold);margin-top:3px}
+
+/* ---- section scaffolding ---- */
+section.band{padding:66px 0;border-bottom:1px solid var(--line)}
+section.band:nth-child(even){background:var(--paper-2)}
+.sec-no{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+.sec-h{font-size:clamp(28px,4vw,40px);font-weight:600;max-width:20ch;line-height:1.08}
+.sec-h em{font-style:italic;color:var(--accent)}
+.sec-sub{font-size:19px;color:var(--ink-soft);max-width:64ch;margin-top:18px;line-height:1.55}
+.lead-in{color:var(--muted);font-size:15px;font-style:italic;margin-top:10px}
+
+/* ---- fact grid (sec 1) ---- */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px;border-radius:10px;overflow:hidden}
+.fact{background:var(--card);padding:26px 24px}
+.fact .hd{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.fact .big{font-family:'Fraunces';font-size:34px;font-weight:600;line-height:1;color:var(--ink)}
+.fact .big small{font-size:18px;color:var(--slate);font-weight:500}
+.fact p{font-size:15.5px;color:var(--ink-soft);margin-top:12px;line-height:1.5}
+.fact .arrow{color:var(--good);font-weight:600}
+
+/* ---- citation chip ---- */
+.cite{font-family:'JetBrains Mono';font-size:10px;color:var(--muted);background:rgba(154,123,50,.1);
+  border:1px solid rgba(154,123,50,.22);border-radius:4px;padding:1px 5px;letter-spacing:.02em;white-space:nowrap;vertical-align:1px}
+.cite.r{color:var(--teal);background:rgba(53,106,106,.09);border-color:rgba(53,106,106,.22)}
+.cite.pub{color:var(--slate);background:rgba(93,107,122,.1);border-color:rgba(93,107,122,.26)}
+
+/* ---- levers ---- */
+.levers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:38px}
+.lever{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;position:relative;box-shadow:var(--shadow)}
+.lever .ix{font-family:'JetBrains Mono';font-size:11px;color:var(--accent);letter-spacing:.1em}
+.lever h4{font-size:19px;margin:10px 0 8px}
+.lever p{font-size:14.5px;color:var(--ink-soft);line-height:1.5}
+
+/* ---- track blocks ---- */
+.track-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.pill{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:20px}
+.pill.now{background:var(--accent);color:var(--paper)}
+.pill.unlock{background:var(--teal);color:#fff}
+.move-list{margin-top:30px;display:grid;gap:14px}
+.move{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.move .mt{font-family:'Fraunces';font-size:18px;font-weight:600}
+.move .md{font-size:14.5px;color:var(--ink-soft);margin-top:5px;line-height:1.45}
+.move .out{font-family:'JetBrains Mono';font-size:11px;color:var(--good);text-align:right;max-width:200px;line-height:1.45;letter-spacing:.01em}
+.move.unlock{border-left-color:var(--teal)}
+.move .dep{font-family:'JetBrains Mono';font-size:11px;color:var(--slate);text-align:right;max-width:210px;line-height:1.45}
+
+.callout{background:var(--accent);color:#fdf3e8;border-radius:12px;padding:28px 30px;margin-top:34px;position:relative;overflow:hidden}
+.callout::after{content:"";position:absolute;left:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%)}
+.callout p{font-size:18px;line-height:1.5;max-width:70ch;position:relative}
+.callout strong{color:#fff;font-weight:600}
+
+.gobtn{display:inline-flex;align-items:center;gap:9px;margin-top:30px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent);background:none;border:1px solid var(--accent);border-radius:7px;padding:11px 18px;cursor:pointer;transition:.18s}
+.gobtn:hover{background:var(--accent);color:var(--paper)}
+.gobtn .ar{transition:.18s}.gobtn:hover .ar{transform:translateX(3px)}
+
+/* ---- generic tab page ---- */
+.page{padding:56px 0 30px}
+.page-head{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:38px}
+.page-head .sec-no{margin-bottom:10px}
+.page-head h2{font-size:clamp(26px,4vw,38px);font-weight:600}
+.page-head p{font-size:18px;color:var(--ink-soft);max-width:70ch;margin-top:12px}
+
+h3.blk{font-size:13px;font-family:'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:46px 0 20px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+
+/* metric table */
+.mtable{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15.5px}
+.mtable th{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:13px 18px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+.mtable td{padding:12px 18px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.mtable tr:last-child td{border-bottom:none}
+.mtable td.v{font-family:'JetBrains Mono';font-weight:500;color:var(--ink);white-space:nowrap}
+.mtable td.lbl{color:var(--ink-soft)}
+.mtable .sub{font-size:12.5px;color:var(--muted)}
+
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--shadow)}
+.chartbox h4{font-size:16px;margin-bottom:4px}
+.chartbox .cap{font-family:'JetBrains Mono';font-size:10px;color:var(--muted);letter-spacing:.03em;margin-bottom:16px}
+.chartbox .wrap-c{position:relative;height:260px}
+
+/* recommendation cards */
+.rec{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:26px 28px;margin-bottom:18px;box-shadow:var(--shadow);position:relative}
+.rec .rtag{position:absolute;top:24px;right:26px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:3px 8px}
+.rec h4{font-size:21px;font-weight:600;max-width:80%;margin-bottom:14px}
+.rec h4 .num{color:var(--accent);font-family:'JetBrains Mono';font-size:14px;margin-right:8px}
+.rec .row{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--line-soft);font-size:15px}
+.rec .row:first-of-type{border-top:none}
+.rec .row .k{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:3px}
+.rec .row.comp .k{color:var(--teal)}
+.rec .row .val{color:var(--ink-soft);line-height:1.5}
+
+/* data-flow / two col compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.cbox{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cbox .ch{padding:16px 20px;font-family:'Fraunces';font-weight:600;font-size:18px;color:var(--paper)}
+.cbox.tiic .ch{background:var(--accent)}
+.cbox.taico .ch{background:var(--teal)}
+.cbox .cb{background:var(--card);padding:18px 20px}
+.cbox ul{list-style:none}
+.cbox li{font-size:14.5px;color:var(--ink-soft);padding:8px 0 8px 20px;border-bottom:1px solid var(--line-soft);position:relative;line-height:1.45}
+.cbox li:last-child{border-bottom:none}
+.cbox li::before{content:"›";position:absolute;left:2px;color:var(--accent);font-weight:700}
+.cbox li.no::before{content:"×";color:var(--slate)}
+.cbox li.yes::before{content:"✓";color:var(--good)}
+
+/* timeline */
+.timeline{margin-top:30px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.tl-row{display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--line)}
+.tl-row:last-child{border-bottom:none}
+.tl-lab{padding:18px 20px;background:var(--paper-2);font-family:'JetBrains Mono';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center}
+.tl-band{padding:16px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{font-size:13px;padding:7px 13px;border-radius:7px;line-height:1.3}
+.chip.now{background:rgba(181,86,42,.12);border:1px solid rgba(181,86,42,.3);color:var(--accent)}
+.chip.str{background:rgba(14,29,47,.06);border:1px solid var(--line);color:var(--ink-soft)}
+
+ul.clean{list-style:none;margin-top:14px}
+ul.clean li{padding:11px 0 11px 26px;border-bottom:1px solid var(--line-soft);position:relative;font-size:16px;color:var(--ink-soft);line-height:1.5}
+ul.clean li::before{content:"";position:absolute;left:4px;top:18px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+ul.clean li b{color:var(--ink);font-weight:600}
+
+.note{font-size:14px;color:var(--muted);font-style:italic;margin-top:8px}
+p.body{font-size:17px;color:var(--ink-soft);max-width:72ch;margin-top:14px;line-height:1.6}
+p.body + p.body{margin-top:14px}
+
+/* footer */
+footer{background:var(--paper-2);color:var(--ink-soft);padding:46px 0 38px;position:relative;z-index:1;border-top:2px solid var(--accent)}
+footer h4{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+footer .srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 30px}
+footer .srcs div{font-size:13px;line-height:1.45;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+footer .srcs .tag{font-family:'JetBrains Mono';font-size:10px;color:var(--accent);letter-spacing:.05em}
+footer .end{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
+
+@media(max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .twocol,.compare{grid-template-columns:1fr}
+  .move{grid-template-columns:1fr}
+  .move .out,.move .dep{text-align:left;max-width:none}
+  .rec .row{grid-template-columns:1fr}
+  nav.tabs{display:none}
+  .tl-row{grid-template-columns:1fr}
+}
+.mobile-tabs{display:none}
+@media(max-width:760px){.mobile-tabs{display:block;background:var(--paper-2);padding:10px 20px;border-bottom:1px solid var(--line)}
+ .mobile-tabs select{width:100%;font-family:'JetBrains Mono';font-size:12px;padding:9px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">T</div>
+      <div class="t">TIIC · Growth Roadmap<small>Diagnostic &amp; Strategic Options</small></div>
+    </div>
+    <nav class="tabs" id="tabnav">
+      <button data-v="home" class="active">Overview</button>
+      <button data-v="tiic">The Institution</button>
+      <button data-v="now">First 180 Days</button>
+      <button data-v="structural">Structural Agenda</button>
+      <button data-v="engine">Engine &amp; Partnership</button>
+      <button data-v="roadmap">Sequencing</button>
+    </nav>
+  </div>
+</header>
+<div class="mobile-tabs">
+  <select id="mobsel">
+    <option value="home">Overview</option>
+    <option value="tiic">The Institution</option>
+    <option value="now">First 180 Days</option>
+    <option value="structural">Structural Agenda</option>
+    <option value="engine">Engine &amp; Partnership</option>
+    <option value="roadmap">Sequencing</option>
+  </select>
+</div>
+
+<!-- ============ HOME / LANDING ============ -->
+<div class="view active" id="home">
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="kicker">Tamilnadu Industrial Investment Corporation</div>
+      <h1>An institution <em>built for scale</em>.</h1>
+      <p class="lede">Strongly capitalised, lightly leveraged and consistently profitable, TIIC has the balance sheet and the proven engines to grow its book several times over. This is what the institution can set in motion now, on its own, and what its leadership's backing accelerates.</p>
+      <div class="meta">
+        <div><div class="n">2.2x</div><div class="l">Gearing — room to grow</div><span class="src">ICRA, Sep 2023</span></div>
+        <div><div class="n">31.5%</div><div class="l">Capital adequacy</div><span class="src">ICRA, Sep 2023</span></div>
+        <div><div class="n">1.1%</div><div class="l">Gross NPA</div><span class="src">ICRA, Sep 2023</span></div>
+        <div><div class="n">₹26,543 Cr</div><div class="l">Cumulative sanctions, to Mar-2025</div><span class="src">TIIC, published data</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- §1 -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-no">01 — What we see</div>
+      <h2 class="sec-h">A balance sheet built for scale — with the runway to grow into it.</h2>
+      <p class="sec-sub">Five things stand out about TIIC today. Each is drawn from the institution's audited record and its independent credit rating, and each points the same way.</p>
+      <div class="facts">
+        <div class="fact">
+          <div class="hd">Capacity</div>
+          <div class="big">2.2x <small>gearing</small></div>
+          <p>Capital adequacy of 31.5% against a 15% norm. <span class="cite r">ICRA Sep 2023</span> The Board has already raised borrowing powers from ₹1,800 to ₹3,000 Cr. <span class="cite">AR FY23</span> The headroom to grow is substantial and already sanctioned.</p>
+        </div>
+        <div class="fact">
+          <div class="hd">Asset quality</div>
+          <div class="big">8.7% <span class="arrow">→</span> 1.1%</div>
+          <p>Gross NPA has been brought down from 8.7% (FY20) to 1.1%, with net NPA at 0.8%. <span class="cite r">ICRA Sep 2023</span> A genuine, sustained turnaround in recoveries and underwriting.</p>
+        </div>
+        <div class="fact">
+          <div class="hd">Self-financing</div>
+          <div class="big">₹136 Cr <small>PAT</small></div>
+          <p>FY23 profit after tax of ₹136 Cr <span class="cite">AR FY23</span>; return on assets 5.5% and return on net worth 18.9%. <span class="cite r">ICRA Sep 2023</span> Growth need not depend on the budget.</p>
+        </div>
+        <div class="fact">
+          <div class="hd">Proven engine</div>
+          <div class="big">₹577 Cr <small>bill finance</small></div>
+          <p>The Bill Finance Scheme — financing contractors of TANGEDCO, Greater Chennai Corporation and CMWSSB — was ₹576.65 Cr, ~32% of FY23 sanctions, and grew significantly. <span class="cite">AR FY23, Table-3</span></p>
+        </div>
+        <div class="fact">
+          <div class="hd">Whitespace</div>
+          <div class="big">~75%</div>
+          <p>Engineering, electrical machinery, food processing and miscellaneous industry account for the bulk of the book <span class="cite">AR FY23, Table-5</span>, concentrated in the Chennai–Coimbatore industrial belt. Micro, first-generation, women-led and services enterprises are the open frontier.</p>
+        </div>
+        <div class="fact">
+          <div class="hd">Backed mandate</div>
+          <div class="big">72.1%</div>
+          <p>Government of Tamil Nadu holding, with ~₹137 Cr of equity infused over FY15–20. <span class="cite r">ICRA Sep 2023</span> A state-owned institution with a clear development purpose and the standing to scale it.</p>
+        </div>
+      </div>
+      <button class="gobtn" data-go="tiic">See the full institutional picture <span class="ar">→</span></button>
+    </div>
+  </section>
+
+  <!-- §2 -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-no">02 — The ambition</div>
+      <h2 class="sec-h">A ten-fold book is a question of <em>capacity</em>, not heroics.</h2>
+      <p class="sec-sub">An institution this strongly capitalised and this lightly leveraged has room to grow several times over before capital becomes the binding constraint. The path to a transformed loan book runs along four levers.</p>
+      <div class="levers">
+        <div class="lever"><div class="ix">Lever A</div><h4>Funding capacity</h4><p>State capital, a revived bond programme, targeted concessional refinance and deposits — the fuel to scale while keeping the cost of funds low.</p></div>
+        <div class="lever"><div class="ix">Lever B</div><h4>Origination scale</h4><p>Faster, digital sanctioning and a wider origination network that converts a far larger share of the demand TIIC already sees.</p></div>
+        <div class="lever"><div class="ix">Lever C</div><h4>Capital-efficient growth</h4><p>Consortium structures, guarantee cover and partnership routes that let TIIC originate well beyond its own balance sheet.</p></div>
+        <div class="lever"><div class="ix">Lever D</div><h4>Strategic positioning</h4><p>A rating trajectory, sector depth and an analytical role that compound the institution's standing over time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- §3 -->
+  <section class="band">
+    <div class="wrap">
+      <div class="track-head"><div class="sec-no" style="margin:0">03 — What can begin now</div><span class="pill now">No external dependency</span></div>
+      <h2 class="sec-h" style="margin-top:14px">Six moves TIIC can make on its own — no GO, no Cabinet, no fresh capital.</h2>
+      <p class="sec-sub">Each of these sits entirely within the institution's own control and is fundable off the existing balance sheet. Together they grow the book, speed up sanctions and reach new segments — visible momentum from day one.</p>
+      <div class="move-list">
+        <div class="move"><div><div class="mt">Faster digital sanctioning</div><div class="md">Enhance the in-house loan-origination system and underwrite on the consent route — credit bureau, GST, returns and statements.</div></div><div class="out">TAT 30–45 days → 10–15 days · higher throughput per branch</div></div>
+        <div class="move"><div><div class="mt">Scale the bill-finance engine</div><div class="md">Ramp the existing, proven scheme financing government-entity contractors — short-tenor and revolving.</div></div><div class="out">Fastest mover of the book</div></div>
+        <div class="move"><div><div class="mt">New-segment products under guarantee</div><div class="md">Use CGTMSE cover to lend to micro, first-generation, women-led and services enterprises the asset-backed model can't reach.</div></div><div class="out">First lending into the state's priority segments</div></div>
+        <div class="move"><div><div class="mt">Targeted concessional refinance</div><div class="md">Approach SIDBI for its scheme-linked lines (energy-efficiency, technology) priced below TIIC's marginal cost.</div></div><div class="out">Cheaper funding for specific low-rate products</div></div>
+        <div class="move"><div><div class="mt">Touchpoint origination</div><div class="md">Lead-capture MoUs with industry associations and district institutions feeding the digital platform.</div></div><div class="out">A materially wider application funnel</div></div>
+        <div class="move"><div><div class="mt">Branded sector products</div><div class="md">Extend TIIC's existing subvention schemes into branded, competitively-priced offerings for priority sectors.</div></div><div class="out">Continuous, brandable origination</div></div>
+      </div>
+      <div class="callout"><p>None of this waits on anyone. With capital adequacy at 31.5% and gearing at 2.2x <span style="color:var(--accent-soft)">(ICRA, Sep 2023)</span>, the balance sheet already has the room. <strong>The book can start moving on its own — which is what earns the right to the larger, structural asks.</strong></p></div>
+      <button class="gobtn" data-go="now">See the 180-day plan in detail <span class="ar">→</span></button>
+    </div>
+  </section>
+
+  <!-- §4 -->
+  <section class="band">
+    <div class="wrap">
+      <div class="track-head"><div class="sec-no" style="margin:0">04 — What backing unlocks</div><span class="pill unlock">Needs political capital</span></div>
+      <h2 class="sec-h" style="margin-top:14px">The structural agenda — where leadership turns momentum into the full trajectory.</h2>
+      <p class="sec-sub">These moves need a government order, a guarantee, a budget line or inter-departmental coordination. They are exactly the levers a Finance background can move — and they convert the early, self-driven wins into ten-fold scale.</p>
+      <ul class="clean">
+        <li><b>State capital infusion</b> — equity is free funding; it keeps the blended cost of funds low as leverage rises toward the institution's growth, and each tranche supports several times its value in lending.</li>
+        <li><b>A revived state-guaranteed bond programme</b> — long-tenor funds matched to long-tenor lending, beyond the bank consortium.</li>
+        <li><b>Credit-guarantee corpus expansion</b> — multiplying guaranteed lending into the segments TIIC's collateral model cannot reach today.</li>
+        <li><b>A flagship competitively-priced scheme</b> — built on the interest-subvention machinery TIIC already administers, not a new permanent subsidy.</li>
+        <li><b>A state-wide bill-discounting platform</b> — scaling the proven engine across departments and public entities, with a repayment-discipline order alongside.</li>
+        <li><b>A scaled State-Agent role, PSU-bank consortia, inter-department coordination, a TIDCO-park subvention, a deeper TAICO partnership, a rating-upgrade journey</b> — and TIIC's emergence as the state's MSME intelligence anchor.</li>
+      </ul>
+      <button class="gobtn" data-go="structural">See the structural agenda in detail <span class="ar">→</span></button>
+    </div>
+  </section>
+
+  <!-- §5 -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-no">05 — How it sequences</div>
+      <h2 class="sec-h">Two tracks, in parallel — the self-driven wins make the big bets land.</h2>
+      <p class="sec-sub">The self-driven track runs immediately and produces visible outcomes; the structural track builds alongside. The order matters: an institution that is already moving is a far stronger case for capital than a standing start.</p>
+      <div class="timeline">
+        <div class="tl-row"><div class="tl-lab">Self-driven</div><div class="tl-band"><span class="chip now">Digital sanctioning</span><span class="chip now">Bill-finance ramp</span><span class="chip now">New-segment lending</span><span class="chip now">SIDBI lines initiated</span><span class="chip now">Wider funnel</span></div></div>
+        <div class="tl-row"><div class="tl-lab">Structural · parallel</div><div class="tl-band"><span class="chip str">Capital infusion</span><span class="chip str">Guarantee corpus</span><span class="chip str">Bond programme</span><span class="chip str">State-wide platform</span><span class="chip str">Consortia &amp; partnership</span><span class="chip str">Rating upgrade</span></div></div>
+      </div>
+      <div class="callout"><p>You cannot usefully deploy a capital infusion through a 30–45 day manual sanction process. <strong>The early wins are not a warm-up — they are the machine that the larger investments then power.</strong> The capital ask is to sustain the trajectory toward scale, not to begin it.</p></div>
+      <button class="gobtn" data-go="roadmap">See the full sequencing &amp; open questions <span class="ar">→</span></button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ TAB 1: THE INSTITUTION ============ -->
+<div class="view" id="tiic">
+  <div class="wrap page">
+    <div class="page-head">
+      <div class="sec-no">Tab 01 — The institution</div>
+      <h2>The full picture, every figure to source.</h2>
+      <p>TIIC's audited position and independent rating, set out so that each number can be checked. Two reference sources carry almost everything: TIIC's 74th Annual Report (FY2022–23) <span class="cite">AR FY23</span> and the ICRA rating rationale of 28 September 2023 <span class="cite r">ICRA Sep 2023</span>.</p>
+    </div>
+
+    <h3 class="blk">Balance sheet — as on 31.03.2023</h3>
+    <div class="twocol">
+      <table class="mtable">
+        <tr><th>Capital &amp; liabilities</th><th>₹ Cr</th></tr>
+        <tr><td class="lbl">Paid-up capital</td><td class="v">421.00</td></tr>
+        <tr><td class="lbl">Reserves &amp; surplus</td><td class="v">723.50</td></tr>
+        <tr><td class="lbl">Deposits</td><td class="v">213.83</td></tr>
+        <tr><td class="lbl">Line of credit — banks</td><td class="v">1,475.26</td></tr>
+        <tr><td class="lbl">Other (incl. DTL)</td><td class="v">259.64</td></tr>
+        <tr><td class="lbl"><b>Total</b></td><td class="v"><b>3,093.23</b></td></tr>
+      </table>
+      <table class="mtable">
+        <tr><th>Property &amp; assets</th><th>₹ Cr</th></tr>
+        <tr><td class="lbl">Loans &amp; advances</td><td class="v">2,517.73</td></tr>
+        <tr><td class="lbl">Fixed assets</td><td class="v">386.64</td></tr>
+        <tr><td class="lbl">Cash &amp; bank balances</td><td class="v">64.53</td></tr>
+        <tr><td class="lbl">Investments</td><td class="v">47.59</td></tr>
+        <tr><td class="lbl">Other assets</td><td class="v">76.74</td></tr>
+        <tr><td class="lbl"><b>Total</b></td><td class="v"><b>3,093.23</b></td></tr>
+      </table>
+    </div>
+    <p class="note">Source: TIIC 74th Annual Report FY2022–23, Synopsis of Balance Sheet (figures in ₹ lakh in the original, converted to ₹ Cr).</p>
+
+    <h3 class="blk">Profit &amp; loss · key ratios</h3>
+    <div class="twocol">
+      <table class="mtable">
+        <tr><th>FY23 income &amp; profit</th><th>Value</th></tr>
+        <tr><td class="lbl">Gross income</td><td class="v">₹344.64 Cr</td></tr>
+        <tr><td class="lbl">Financial cost</td><td class="v">₹100.59 Cr</td></tr>
+        <tr><td class="lbl">Establishment &amp; admin</td><td class="v">₹59.95 Cr</td></tr>
+        <tr><td class="lbl">Profit before tax</td><td class="v">₹179.45 Cr</td></tr>
+        <tr><td class="lbl">Profit after tax</td><td class="v">₹136.15 Cr</td></tr>
+        <tr><td class="sub" colspan="2">Source: AR FY23, Years at a Glance</td></tr>
+      </table>
+      <table class="mtable">
+        <tr><th>Position &amp; profitability ratios</th><th>Value</th></tr>
+        <tr><td class="lbl">Gearing</td><td class="v">2.2x</td></tr>
+        <tr><td class="lbl">Capital adequacy (CRAR)</td><td class="v">31.5%</td></tr>
+        <tr><td class="lbl">Gross / net NPA</td><td class="v">1.1% / 0.8%</td></tr>
+        <tr><td class="lbl">Net interest margin</td><td class="v">7.3%</td></tr>
+        <tr><td class="lbl">Return on assets / net worth</td><td class="v">5.5% / 18.9%</td></tr>
+        <tr><td class="sub" colspan="2">Source: ICRA rating rationale, 28 Sep 2023</td></tr>
+      </table>
+    </div>
+
+    <h3 class="blk">Trajectory &amp; composition</h3>
+    <div class="twocol">
+      <div class="chartbox"><h4>Loan book</h4><div class="cap">₹ Cr · FY21–FY23 · Source: ICRA Sep 2023</div>
+        <svg viewBox="0 0 440 270" width="100%" role="img" aria-label="Loan book FY21 1355, FY22 2050, FY23 2516 crore" style="font-family:'JetBrains Mono',monospace">
+          <line x1="60" y1="66" x2="420" y2="66" stroke="#e6ddcd"/>
+          <line x1="60" y1="143" x2="420" y2="143" stroke="#e6ddcd"/>
+          <line x1="60" y1="220" x2="420" y2="220" stroke="#d9cfbc"/>
+          <text x="52" y="70" text-anchor="end" font-size="10" fill="#6a6253">₹2,000</text>
+          <text x="52" y="147" text-anchor="end" font-size="10" fill="#6a6253">₹1,000</text>
+          <rect x="88" y="116" width="64" height="104" rx="4" fill="#5d6b7a"/>
+          <rect x="208" y="62" width="64" height="158" rx="4" fill="#356a6a"/>
+          <rect x="328" y="26" width="64" height="194" rx="4" fill="#b5562a"/>
+          <text x="120" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="#0e1d2f">1,355</text>
+          <text x="240" y="54" text-anchor="middle" font-size="13" font-weight="600" fill="#0e1d2f">2,050</text>
+          <text x="360" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#b5562a">2,516</text>
+          <text x="120" y="240" text-anchor="middle" font-size="13" fill="#0e1d2f">FY21</text>
+          <text x="240" y="240" text-anchor="middle" font-size="13" fill="#0e1d2f">FY22</text>
+          <text x="360" y="240" text-anchor="middle" font-size="13" fill="#0e1d2f">FY23</text>
+        </svg>
+      </div>
+      <div class="chartbox"><h4>FY23 sanctions by industry</h4><div class="cap">% of gross sanctions · Source: AR FY23, Table-5</div>
+        <svg viewBox="0 0 440 300" width="100%" role="img" aria-label="FY23 sanctions by industry, percentage shares" style="font-family:'JetBrains Mono',monospace">
+          <g font-size="11.5" fill="#1d3047">
+            <text x="150" y="28" text-anchor="end" font-family="Newsreader,serif">Misc. industry</text>
+            <text x="150" y="62" text-anchor="end" font-family="Newsreader,serif">Engineering / auto</text>
+            <text x="150" y="96" text-anchor="end" font-family="Newsreader,serif">Electrical machinery</text>
+            <text x="150" y="130" text-anchor="end" font-family="Newsreader,serif">Food processing</text>
+            <text x="150" y="164" text-anchor="end" font-family="Newsreader,serif">Non-metallic mineral</text>
+            <text x="150" y="198" text-anchor="end" font-family="Newsreader,serif">Govt corporations</text>
+            <text x="150" y="232" text-anchor="end" font-family="Newsreader,serif">Textiles</text>
+            <text x="150" y="266" text-anchor="end" font-family="Newsreader,serif">Others</text>
+          </g>
+          <g>
+            <rect x="158" y="13" width="241" height="17" rx="3" fill="#5d6b7a"/>
+            <rect x="158" y="47" width="240" height="17" rx="3" fill="#b5562a"/>
+            <rect x="158" y="81" width="217" height="17" rx="3" fill="#356a6a"/>
+            <rect x="158" y="115" width="118" height="17" rx="3" fill="#9a7b32"/>
+            <rect x="158" y="149" width="90" height="17" rx="3" fill="#cf7a4a"/>
+            <rect x="158" y="183" width="61" height="17" rx="3" fill="#1d3047"/>
+            <rect x="158" y="217" width="59" height="17" rx="3" fill="#8a9aa6"/>
+            <rect x="158" y="251" width="60" height="17" rx="3" fill="#c9bfa8"/>
+          </g>
+          <g font-size="11" font-weight="600" fill="#0e1d2f">
+            <text x="405" y="26">22.2%</text>
+            <text x="404" y="60">22.1%</text>
+            <text x="381" y="94">20.0%</text>
+            <text x="282" y="128">10.9%</text>
+            <text x="254" y="162">8.3%</text>
+            <text x="225" y="196">5.6%</text>
+            <text x="223" y="230">5.4%</text>
+            <text x="224" y="264">5.5%</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <h3 class="blk">Operations — FY23</h3>
+    <table class="mtable">
+      <tr><th>Measure</th><th>FY23</th><th>Note</th></tr>
+      <tr><td class="lbl">Gross sanctions</td><td class="v">₹1,777.03 Cr</td><td class="sub">1,314 units <span class="cite">AR FY23</span></td></tr>
+      <tr><td class="lbl">Disbursements</td><td class="v">₹1,720.44 Cr</td><td class="sub">Cumulative since inception ₹18,087.61 Cr <span class="cite">AR FY23</span></td></tr>
+      <tr><td class="lbl">AUM (all types outstanding)</td><td class="v">₹2,525.39 Cr</td><td class="sub">Record high, +22.9% YoY <span class="cite">AR FY23</span></td></tr>
+      <tr><td class="lbl">Bill Finance Scheme</td><td class="v">₹576.65 Cr</td><td class="sub">107 units; ~32% of sanctions; extended to GCC &amp; CMWSSB contractors <span class="cite">AR FY23, Table-3</span></td></tr>
+      <tr><td class="lbl">Loans to government corporations</td><td class="v">₹100.00 Cr</td><td class="sub">5.6% of FY23 sanctions; ₹438 Cr cumulative <span class="cite">AR FY23, Table-5</span></td></tr>
+      <tr><td class="lbl">Cumulative sanctions to 31.03.2023</td><td class="v">₹23,023.54 Cr</td><td class="sub">1,30,474 units; ₹26,543 Cr to 31.03.2025 <span class="cite">TIIC website</span></td></tr>
+      <tr><td class="lbl">Interest subvention disbursed FY23</td><td class="v">₹58.44 Cr</td><td class="sub">Under 3%/6% scheme for MSME loans; plus 5% back-ended for technology upgradation <span class="cite">AR FY23</span></td></tr>
+    </table>
+
+    <h3 class="blk">Recent trajectory — latest publicly available</h3>
+    <p class="body" style="margin-top:2px">The FY2022-23 figures above are the institution's last fully audited and independently rated set, and serve as the firm reference point. The publicly available indicators since then point in one direction — continued growth:</p>
+    <table class="mtable" style="margin-top:16px">
+      <tr><th>Indicator</th><th>Reading</th><th>Basis</th></tr>
+      <tr><td class="lbl">Cumulative sanctions</td><td class="v">₹23,024 Cr → ₹26,543 Cr</td><td class="sub">31.03.2023 → 31.03.2025 — roughly ₹3,500 Cr sanctioned across FY24–FY25 <span class="cite pub">TIIC, published</span></td></tr>
+      <tr><td class="lbl">Total managed assets</td><td class="v">₹1,550 → ₹2,223 → ₹2,728 Cr</td><td class="sub">FY21 → FY22 → FY23; ~20% further growth expected for FY24 <span class="cite r">ICRA Apr 2024</span></td></tr>
+      <tr><td class="lbl">Current posture, 2025-26</td><td class="v">Active growth mode</td><td class="sub">FY2026-27 registration/investigation fees fully waived; new MSME flood-relief scheme; deposit rates reset Jan 2026; fresh finance &amp; technical hiring <span class="cite pub">TIIC, published</span></td></tr>
+      <tr><td class="lbl">Credit rating</td><td class="v">Now with India Ratings</td><td class="sub">ICRA rating withdrawn at the company's request, Apr 2024; rating subsequently with India Ratings — current grade to be confirmed <span class="cite r">ICRA Apr 2024</span></td></tr>
+    </table>
+    <p class="note">Indicators tagged <span class="cite pub">TIIC, published</span> are drawn from publicly available disclosures and shown to illustrate trajectory; they are not audited figures restated here. The audited FY2022-23 set above remains the reference basis.</p>
+
+    <h3 class="blk">Funding &amp; the rate position — the facts</h3>
+    <p class="body">TIIC's FY23 financial cost was <b>₹100.59 Cr</b> on borrowings of about <b>₹1,689 Cr</b> (bank lines ₹1,475.26 Cr and deposits ₹213.83 Cr). <span class="cite">AR FY23</span> Borrowing is overwhelmingly from banks, at the fine rates a 72.1%-government-owned institution commands; there are no bonds or external refinance lines outstanding. With low leverage and a large equity base, the effective cost of funds across the book sits in the region of 6%, derived from these figures.</p>
+    <p class="body">TIIC already administers interest-subvention machinery — a 3%/6% scheme for MSME loans and a 5% back-ended subsidy for technology upgradation. <span class="cite">AR FY23</span> Taken together, a low cost of funds, a strong capital base and proven subvention capability give the institution the capacity to offer MSMEs competitive rates and to hold them as it scales — without resorting to a new, permanent subsidy. The rate story is therefore forward-looking: a feature of new flagship products, funded by diversified low-cost sources and state capital.</p>
+
+    <h3 class="blk">Concentration — stated plainly</h3>
+    <p class="body">The portfolio is shaped by its history. The largest single exposure is to TANGEDCO at ~8% of assets under management, and the top-ten exposures are ~16%, up from 7% in FY19. <span class="cite r">ICRA Sep 2023</span> By industry, engineering and auto components (22.1%), miscellaneous industry (22.2%), electrical machinery (20.0%) and food processing (10.9%) dominate FY23 sanctions <span class="cite">AR FY23</span>, concentrated in the Chennai–Coimbatore–Kancheepuram–Thiruvallur–Erode industrial belt. These are facts of the book as built; the opportunity ahead lies in the segments and geographies it has not yet reached.</p>
+  </div>
+</div>
+
+<!-- ============ TAB 2: FIRST 180 DAYS ============ -->
+<div class="view" id="now">
+  <div class="wrap page">
+    <div class="page-head">
+      <div class="sec-no">Tab 02 — The first 180 days</div>
+      <h2>What TIIC drives itself — outcome-bearing, no external dependency.</h2>
+      <p>Six moves entirely within the institution's control. None requires a government order, a Cabinet decision or fresh capital — all are fundable off the existing balance sheet (CRAR 31.5%, gearing 2.2x <span class="cite r">ICRA Sep 2023</span>). Each is set out with what it is, why it works, what it takes, the outcome, and — where relevant — the compliance basis.</p>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever B · Origination</span>
+      <h4><span class="num">01</span>Faster digital sanctioning on the consent route</h4>
+      <div class="row"><div class="k">What</div><div class="val">Enhance TIIC's in-house loan-origination system and underwrite using consent-based data — credit bureau, GST, income-tax returns and bank statements.</div></div>
+      <div class="row"><div class="k">Why</div><div class="val">The single biggest multiplier: it speeds every other initiative and lets a far larger share of demand convert. An integration effort, not a greenfield build.</div></div>
+      <div class="row"><div class="k">What it takes</div><div class="val">An internal system diagnostic, integration build, and consent-flow design. No external approval.</div></div>
+      <div class="row"><div class="k">Outcome</div><div class="val">Sanction turnaround from 30–45 days toward 10–15; materially higher throughput per branch.</div></div>
+      <div class="row comp"><div class="k">Compliance</div><div class="val">Credit-bureau access is not merely permitted but mandatory — every lending institution must be a credit-information-company member under the CICR Act, 2005. <span class="cite r">CICRA 2005</span> GST is available on the consent / GST-Suvidha-Provider route; returns and statements are borrower-provided. The automated Account Aggregator pull is reserved for entities regulated by RBI/SEBI/IRDAI/PFRDA <span class="cite r">RBI AA MD</span> — that capability sits with TAICO (see Engine &amp; Partnership), not TIIC directly.</div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever B · Origination</span>
+      <h4><span class="num">02</span>Scale the existing bill-finance engine</h4>
+      <div class="row"><div class="k">What</div><div class="val">Ramp the Bill Finance Scheme within its current scope — discounting the receivables of MSME contractors to government entities.</div></div>
+      <div class="row"><div class="k">Why</div><div class="val">It is the proven, fastest-moving part of the book: short-tenor and revolving, so it shows up quickly. ₹576.65 Cr in FY23, ~32% of sanctions, already growing. <span class="cite">AR FY23</span></div></div>
+      <div class="row"><div class="k">What it takes</div><div class="val">Operational expansion within existing scheme rules; the wider state-wide platform sits in the structural track.</div></div>
+      <div class="row"><div class="k">Outcome</div><div class="val">The fastest mover of the book in the period.</div></div>
+      <div class="row comp"><div class="k">Compliance</div><div class="val">Off-platform direct discounting is squarely within TIIC's powers — it has run the scheme for years. On-platform TReDS participation is a separate question of financier eligibility, kept as an "explore" item rather than assumed.</div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever C · Capital-efficient</span>
+      <h4><span class="num">03</span>New-segment products under credit guarantee</h4>
+      <div class="row"><div class="k">What</div><div class="val">Design CGTMSE-backed products for micro, first-generation, women-led and services enterprises.</div></div>
+      <div class="row"><div class="k">Why</div><div class="val">Guarantee cover unlocks exactly the collateral-light borrowers TIIC's asset-backed model cannot serve today — the state's stated priority segments.</div></div>
+      <div class="row"><div class="k">What it takes</div><div class="val">Segment-specific product design; confirmation / refresh of member-lending-institution empanelment.</div></div>
+      <div class="row"><div class="k">Outcome</div><div class="val">First disbursements into priority segments within the period.</div></div>
+      <div class="row comp"><div class="k">Compliance</div><div class="val">State financial corporations are eligible CGTMSE member lending institutions; we frame this as confirming/refreshing empanelment rather than assuming it is live.</div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever A · Funding</span>
+      <h4><span class="num">04</span>Targeted concessional refinance from SIDBI</h4>
+      <div class="row"><div class="k">What</div><div class="val">Approach SIDBI for its scheme-linked lines — energy-efficiency and technology — to fund specific low-rate products.</div></div>
+      <div class="row"><div class="k">Why</div><div class="val">These lines price below TIIC's marginal cost of funds, so they make genuinely competitive product pricing possible for targeted segments.</div></div>
+      <div class="row"><div class="k">What it takes</div><div class="val">A scheme-fit application and reporting discipline. The outreach is within TIIC's control; funding may follow beyond the period.</div></div>
+      <div class="row"><div class="k">Outcome</div><div class="val">Applications submitted; the funding-diversification story underway.</div></div>
+      <div class="row comp"><div class="k">Compliance</div><div class="val">State financial corporations are explicitly named eligible primary lending institutions for SIDBI refinance. <span class="cite r">SIDBI</span></div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever B · Origination</span>
+      <h4><span class="num">05</span>A touchpoint origination network</h4>
+      <div class="row"><div class="k">What</div><div class="val">Lead-capture MoUs with industry associations (TANSTIA, CODISSIA, AIEMA) and district institutions, feeding the digital platform.</div></div>
+      <div class="row"><div class="k">Why</div><div class="val">Multiplies reach without branch capital — TIIC sees far more applications than it converts today.</div></div>
+      <div class="row"><div class="k">What it takes</div><div class="val">Operational MoUs and integration with the digital platform.</div></div>
+      <div class="row"><div class="k">Outcome</div><div class="val">A materially wider, better-qualified application funnel.</div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever B · Origination</span>
+      <h4><span class="num">06</span>Branded sector products on existing schemes</h4>
+      <div class="row"><div class="k">What</div><div class="val">Extend TIIC's existing subvention schemes into branded, competitively-priced products for priority sectors.</div></div>
+      <div class="row"><div class="k">Why</div><div class="val">TIIC already runs 3%/6% and 5% subvention schemes <span class="cite">AR FY23</span> — branding and packaging is product work, not new fiscal cost.</div></div>
+      <div class="row"><div class="k">What it takes</div><div class="val">Internal product design and sector-association engagement.</div></div>
+      <div class="row"><div class="k">Outcome</div><div class="val">Continuous, brandable origination momentum.</div></div>
+    </div>
+
+    <div class="callout"><p>The shared property of all six: <strong>TIIC decides, and TIIC executes.</strong> They produce a visible, growing book and a faster institution within the period — the proof of execution that makes the structural asks compelling.</p></div>
+  </div>
+</div>
+
+<!-- ============ TAB 3: STRUCTURAL AGENDA ============ -->
+<div class="view" id="structural">
+  <div class="wrap page">
+    <div class="page-head">
+      <div class="sec-no">Tab 03 — The structural agenda</div>
+      <h2>What leadership's backing unlocks — pursued in parallel.</h2>
+      <p>These need a government order, a guarantee, a budget line or inter-departmental coordination. Each is set out with its dependency named honestly and its compliance basis stated. Where a mechanism is novel for TIIC, we note that a peer state financial corporation already operates it under the same framework — evidence that it is permissible, not a template to copy.</p>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever A</span>
+      <h4><span class="num">01</span>State capital infusion</h4>
+      <div class="row"><div class="k">Why</div><div class="val">Equity is free funding; it keeps the blended cost of funds low as leverage rises, and each tranche supports several times its value in lending. This is what sustains competitive rates at scale.</div></div>
+      <div class="row"><div class="k">Dependency</div><div class="val">Cabinet / budget decision; share allotment under the Companies Act.</div></div>
+      <div class="row comp"><div class="k">Basis</div><div class="val">Routine for a government company; TIIC itself took ~₹137 Cr of equity over FY15–20. <span class="cite r">ICRA Sep 2023</span></div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever A</span>
+      <h4><span class="num">02</span>A revived state-guaranteed bond programme</h4>
+      <div class="row"><div class="k">Why</div><div class="val">Long-tenor funds matched to TIIC's long-tenor term loans, and capacity beyond the bank consortium. The Board has already raised borrowing powers to ₹3,000 Cr. <span class="cite">AR FY23</span></div></div>
+      <div class="row"><div class="k">Dependency</div><div class="val">State guarantee (Cabinet); merchant banker; rating.</div></div>
+      <div class="row comp"><div class="k">Basis</div><div class="val">TIIC has previously run a rated bond programme; bond issuance sits under SEBI / Companies-Act routes and needs no RBI regulated-entity status. A peer SFC issues bonds under the same framework.</div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever C</span>
+      <h4><span class="num">03</span>Credit-guarantee corpus expansion</h4>
+      <div class="row"><div class="k">Why</div><div class="val">A larger state guarantee corpus multiplies guaranteed lending into the unbanked micro and first-generation segments — high leverage on a modest allocation.</div></div>
+      <div class="row"><div class="k">Dependency</div><div class="val">State corpus allocation; revised scheme order.</div></div>
+      <div class="row comp"><div class="k">Basis</div><div class="val">Refers to the state credit-guarantee scheme / corpus (a financial instrument), which TIIC already operates a version of. <span class="cite">AR FY23</span></div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever A</span>
+      <h4><span class="num">04</span>A flagship competitively-priced scheme</h4>
+      <div class="row"><div class="k">Why</div><div class="val">A single branded scheme that signals MSME rate leadership — built on the subvention machinery TIIC already administers, so it extends a proven instrument rather than creating a new permanent subsidy.</div></div>
+      <div class="row"><div class="k">Dependency</div><div class="val">Scheme order; segment definition.</div></div>
+      <div class="row comp"><div class="k">Basis</div><div class="val">TIIC disbursed ₹58.44 Cr of interest subvention in FY23 alone. <span class="cite">AR FY23</span></div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever B / C</span>
+      <h4><span class="num">05</span>A state-wide bill-discounting platform</h4>
+      <div class="row"><div class="k">Why</div><div class="val">Scales the proven bill-finance engine across all departments and public entities — and, with a repayment-discipline order alongside, brings predictability to the receivables it finances.</div></div>
+      <div class="row"><div class="k">Dependency</div><div class="val">Finance Department order; platform empanelment.</div></div>
+      <div class="row comp"><div class="k">Basis</div><div class="val">Receivables financing under the Factoring Regulation Act; a peer SFC already runs bill discounting on an exchange under the same framework.</div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever A</span>
+      <h4><span class="num">06</span>A scaled State-Agent role</h4>
+      <div class="row"><div class="k">Why</div><div class="val">Formalises and expands TIIC's existing lending to government corporations (₹100 Cr in FY23, ₹438 Cr cumulative <span class="cite">AR FY23</span>) — clean spread, against state-backed receivables.</div></div>
+      <div class="row"><div class="k">Dependency</div><div class="val">A government order authorising the expanded role.</div></div>
+      <div class="row comp"><div class="k">Basis</div><div class="val">A peer SFC operates a state-agent function under government orders within the SFC framework.</div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever B</span>
+      <h4><span class="num">07</span>Inter-department subsidy-to-loan coordination</h4>
+      <div class="row"><div class="k">Why</div><div class="val">Every state-subsidy beneficiary is a pre-qualified loan prospect; routing that data to TIIC under consent converts approvals into loans. No department gives up its subsidy administration.</div></div>
+      <div class="row"><div class="k">Dependency</div><div class="val">Cross-department order; consent design.</div></div>
+      <div class="row comp"><div class="k">Basis</div><div class="val">Data sharing structured for compliance with the Digital Personal Data Protection Act, 2023.</div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever C</span>
+      <h4><span class="num">08</span>PSU-bank consortium lending</h4>
+      <div class="row"><div class="k">Why</div><div class="val">Lets TIIC originate well beyond its own balance sheet; public-sector partners carry no high-rate optics and earn priority-sector credit on their share.</div></div>
+      <div class="row"><div class="k">Dependency</div><div class="val">A consortium agreement with a lead bank.</div></div>
+      <div class="row comp"><div class="k">Basis</div><div class="val">Structured as consortium / syndication, which the RBI Co-Lending Arrangements Directions, 2025 place explicitly outside their scope <span class="cite r">RBI CLA 2025</span> — so the regulated-entity restriction on formal co-lending does not apply.</div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever A / B</span>
+      <h4><span class="num">09</span>A targeted TIDCO-park subvention</h4>
+      <div class="row"><div class="k">Why</div><div class="val">Term loans to MSMEs in TIDCO's sector parks, with subvention ring-fenced to those parks, time-bound with a sunset, and part-funded from TIDCO's existing policy envelopes — the fiscally-disciplined alternative to a universal subsidy.</div></div>
+      <div class="row"><div class="k">Dependency</div><div class="val">A TIIC–TIDCO understanding and a scheme order.</div></div>
+      <div class="row comp"><div class="k">Basis</div><div class="val">Builds on TIDCO's existing sector-policy subsidy machinery; proposed for the two agencies and government to work out.</div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Levers A–D</span>
+      <h4><span class="num">10</span>A deeper TAICO partnership</h4>
+      <div class="row"><div class="k">Why</div><div class="val">TAICO's branches, deposits and co-operative reach extend TIIC into micro and artisan segments; as an RBI-regulated co-operative bank it can also be the digitally-enabled, Account-Aggregator / ULI front end that TIIC cannot directly be.</div></div>
+      <div class="row"><div class="k">Dependency</div><div class="val">A master arrangement; TAICO management approval.</div></div>
+      <div class="row comp"><div class="k">Basis</div><div class="val">Structured as wholesale lending and consortium (outside the co-lending framework). Loan sell-down, if pursued, routes through TAICO — eligible under the RBI Transfer of Loan Exposures Directions, 2021 as a co-operative bank, where TIIC is not. <span class="cite r">RBI TLE 2021</span></div></div>
+    </div>
+
+    <div class="rec">
+      <span class="rtag">Lever D</span>
+      <h4><span class="num">11</span>Positioning — rating, sector depth, intelligence</h4>
+      <div class="row"><div class="k">Why</div><div class="val">A rating-upgrade journey — confirming the current India Ratings grade (the rating moved from ICRA in 2024) and charting a path upward, sequenced after the capital and refinance moves — lowers the cost of funds and widens the investor base; sector Centres of Excellence build underwriting depth in frontier sectors; and TIIC's lending data, made productive, positions it as the state's MSME intelligence anchor.</div></div>
+      <div class="row"><div class="k">Dependency</div><div class="val">Execution of the funding moves first; talent and internal structure.</div></div>
+      <div class="row comp"><div class="k">Basis</div><div class="val">Internal and market-facing; compounds the earlier moves rather than standing alone.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB 4: ENGINE & PARTNERSHIP ============ -->
+<div class="view" id="engine">
+  <div class="wrap page">
+    <div class="page-head">
+      <div class="sec-no">Tab 04 — Engine &amp; partnership</div>
+      <h2>How the origination machine works — and who does what, compliantly.</h2>
+      <p>The mechanics behind the growth: a digital underwriting engine built on the data routes actually open to TIIC, the bill-finance engine that moves the book fastest, and a TAICO partnership that supplies the capabilities TIIC's legal form does not.</p>
+    </div>
+
+    <h3 class="blk">The data architecture — who can access what</h3>
+    <p class="body">TIIC and TAICO sit in different regulatory positions, and the design respects that exactly. TIIC builds robust consent-based underwriting directly; the automated digital rails run through TAICO.</p>
+    <div class="compare">
+      <div class="cbox tiic">
+        <div class="ch">TIIC — consent route</div>
+        <div class="cb"><ul>
+          <li class="yes">Credit bureau — mandatory membership for every lender <span class="cite r">CICRA 2005</span></li>
+          <li class="yes">GST — borrower consent / GST-Suvidha-Provider route</li>
+          <li class="yes">Income-tax returns — borrower-provided</li>
+          <li class="yes">Bank statements — borrower-provided + analyser</li>
+          <li class="no">Automated Account-Aggregator pull — not eligible (not regulated by RBI/SEBI/IRDAI/PFRDA)</li>
+          <li class="no">ULI — onboarding is banks, NBFCs, co-operative &amp; regional banks; not SFCs</li>
+        </ul></div>
+      </div>
+      <div class="cbox taico">
+        <div class="ch">TAICO — digital rails</div>
+        <div class="cb"><ul>
+          <li class="yes">Account Aggregator (as FIU) — eligible as an RBI-regulated co-operative bank</li>
+          <li class="yes">ULI — co-operative banks are being onboarded (RBI–NUCFDC)</li>
+          <li class="yes">Loan sell-down / direct assignment — eligible under TLE Directions 2021</li>
+          <li class="yes">Branch &amp; deposit network for micro / artisan reach</li>
+        </ul></div>
+      </div>
+    </div>
+    <p class="note">No state credit-guarantee IT platform is assumed anywhere in this design. The consent route above is the operative pathway for TIIC; the automated rails are TAICO's. Sources: RBI Account Aggregator Master Direction; RBI ULI / NUCFDC onboarding; RBI Transfer of Loan Exposures Directions, 2021.</p>
+
+    <h3 class="blk">The bill-finance engine — why it moves the book</h3>
+    <p class="body">TIIC discounts the receivables of MSME contractors supplying government entities — TANGEDCO and its associates, Greater Chennai Corporation, CMWSSB and others. <span class="cite">AR FY23</span> Because these facilities are short-tenor and revolving, they turn over several times a year, so a given level of sanction produces a much larger flow than a long-tenor term loan — which is why bill finance was ~32% of FY23 sanctions while being a smaller share of the outstanding book.</p>
+    <p class="body">Scaling it has two stages. Within the institution's control now: ramp the existing scheme. With the government's backing: a state-wide platform across all departments and public entities, carried alongside a repayment-discipline order. That order does two things at once — it scales the engine, and it brings timing predictability to the receivables, so growth and prudence move together.</p>
+
+    <h3 class="blk">TAICO — the complementary partner</h3>
+    <p class="body">TAICO brings what TIIC's balance sheet and legal form do not: a branch and deposit network into co-operative, micro and artisan segments, and — as an RBI-regulated co-operative bank — eligibility for the Account Aggregator and ULI rails and for loan sell-down. The partnership is structured as wholesale lending and consortium arrangements, with any sell-down routed through TAICO. It deepens TIIC's reach while keeping every structure on clean regulatory ground.</p>
+  </div>
+</div>
+
+<!-- ============ TAB 5: SEQUENCING ============ -->
+<div class="view" id="roadmap">
+  <div class="wrap page">
+    <div class="page-head">
+      <div class="sec-no">Tab 05 — Sequencing &amp; what we'd validate</div>
+      <h2>The order of play, and the questions we'd settle next.</h2>
+      <p>Two tracks running in parallel, with the self-driven wins deliberately front-loaded — and an honest list of what we would confirm before committing numbers.</p>
+    </div>
+
+    <h3 class="blk">The two tracks</h3>
+    <div class="timeline">
+      <div class="tl-row"><div class="tl-lab">Months 0–6<br>Self-driven</div><div class="tl-band"><span class="chip now">Digital sanctioning pilot</span><span class="chip now">Bill-finance ramp</span><span class="chip now">CGTMSE products</span><span class="chip now">SIDBI lines initiated</span><span class="chip now">Touchpoint funnel</span></div></div>
+      <div class="tl-row"><div class="tl-lab">Months 0–24<br>Structural · parallel</div><div class="tl-band"><span class="chip str">Capital infusion</span><span class="chip str">Guarantee corpus</span><span class="chip str">Bond programme</span><span class="chip str">State-wide platform</span><span class="chip str">State-Agent role</span><span class="chip str">Consortia · TAICO</span></div></div>
+      <div class="tl-row"><div class="tl-lab">Months 24+<br>Compounding</div><div class="tl-band"><span class="chip str">Rating upgrade</span><span class="chip str">Sector Centres of Excellence</span><span class="chip str">MSME intelligence role</span></div></div>
+    </div>
+
+    <h3 class="blk">Why this order</h3>
+    <p class="body">The classifier is control, not time. The self-driven track produces a visible, growing book with no external dependency, which proves the institution can execute. That proof is what earns the right to the structural asks — and it makes them productive: a capital infusion deployed through a slow, manual sanction process underperforms; the same capital deployed through a digital, scaled origination machine compounds. The early wins are the machine; the structural investments are the power.</p>
+    <p class="body">It also protects the trajectory against the tempo of government. Budgets and orders move on their own clock; by front-loading what TIIC controls, the book grows regardless of how fast the structural pieces arrive. The capital ask, framed this way, is to <em>sustain</em> the climb toward scale — not to begin it.</p>
+
+    <h3 class="blk">Indicative outcome — the mechanism, stated honestly</h3>
+    <p class="body">Within the first period, the self-driven track should deliver a faster institution (sanction turnaround compressing toward 10–15 days), the bill-finance book as the fastest mover, first disbursements into new priority segments, a wider application funnel, and SIDBI applications in process. We deliberately do not attach a rupee figure to the incremental book yet: that requires TIIC's current sanction run-rate, which is the first thing we would confirm. A precise, defensible number is worth more here than an impressive guess.</p>
+
+    <h3 class="blk">What we would validate next</h3>
+    <ul class="clean">
+      <li><b>TIIC's current sanction run-rate and baseline</b> — needed before any incremental rupee target.</li>
+      <li><b>TReDS financier eligibility</b> for the institution's legal form — to confirm whether on-platform participation is open or remains "explore".</li>
+      <li><b>CGTMSE member-lending-institution status</b> — confirm or refresh.</li>
+      <li><b>TAICO's Account-Aggregator / ULI onboarding pathway</b> and timeline.</li>
+      <li><b>Capital and guarantee appetite</b> — the size the state is comfortable underwriting, to calibrate the structural asks.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <h4>Sources</h4>
+    <div class="srcs">
+      <div><span class="tag">ICRA Sep 2023</span> — ICRA Limited, Rating Rationale on The Tamilnadu Industrial Investment Corporation Ltd, 28 September 2023.</div>
+      <div><span class="tag">ICRA Apr 2024</span> — ICRA Limited, rating withdrawal note, 15 April 2024 (key financial indicators FY21–FY23; FY24 growth expectation).</div>
+      <div><span class="tag">AR FY23</span> — TIIC 74th Annual Report, FY2022–23 (audited; C&amp;AG): Synopsis of Balance Sheet, Years at a Glance, Directors' Report Tables 2–5.</div>
+      <div><span class="tag">TIIC, published</span> — TIIC published disclosures (tiic.org): cumulative sanctions to 31.03.2025, current schemes, deposit rates and notices.</div>
+      <div><span class="tag">India Ratings</span> — India Ratings &amp; Research (Ind-Ra), current rating of TIIC (grade to be confirmed).</div>
+      <div><span class="tag">RBI CLA 2025</span> — RBI (Co-Lending Arrangements) Directions, 2025 (notified 6 Aug 2025; effective 1 Jan 2026).</div>
+      <div><span class="tag">RBI TLE 2021</span> — RBI (Transfer of Loan Exposures) Directions, 2021.</div>
+      <div><span class="tag">RBI AA MD</span> — RBI Master Direction — Non-Banking Financial Company–Account Aggregator (FIU eligibility).</div>
+      <div><span class="tag">CICRA 2005</span> — Credit Information Companies (Regulation) Act, 2005, s.15.</div>
+      <div><span class="tag">SIDBI</span> — SIDBI scheme &amp; refinance documentation (PLI eligibility; 4E and SRIJAN lines).</div>
+    </div>
+    <div class="end">
+      <span>Core figures from TIIC's audited 74th Annual Report (FY2022-23) and independent credit-rating rationales. FY2023-24 and FY2024-25 indicators are drawn from publicly available sources and shown to illustrate trajectory.</span>
+    </div>
+    <div class="end" style="border-top:none;margin-top:8px;padding-top:0">
+      <span>Strategic diagnostic &amp; growth options · prepared for TIIC leadership</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const views=document.querySelectorAll('.view');
+const btns=document.querySelectorAll('#tabnav button');
+const mobsel=document.getElementById('mobsel');
+function show(v){
+  views.forEach(x=>x.classList.toggle('active',x.id===v));
+  btns.forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  if(mobsel)mobsel.value=v;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+if(mobsel)mobsel.addEventListener('change',e=>show(e.target.value));
+
+</script>
+</body>
+</html>
